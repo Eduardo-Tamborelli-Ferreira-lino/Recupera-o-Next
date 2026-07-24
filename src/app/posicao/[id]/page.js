@@ -37,6 +37,18 @@ export default async function posicao({ params }) {
     else if (posicao.percentual_ocupacao > 90 && posicao.percentual_ocupacao <= 100) {
         ocupacao = 'rose-800'
     }
+
+    let statusBg = 'bg-emerald-600'
+
+    let text = 'text-zinc-200'
+
+    if (posicao.percentual_ocupacao > 70 && posicao.percentual_ocupacao <= 90) {
+        statusBg = 'bg-amber-400'
+    }
+    else if (posicao.percentual_ocupacao > 90 && posicao.percentual_ocupacao <= 100) {
+        statusBg = 'bg-rose-600'
+        text = 'text-zinc-200'
+    }
     
     return (
         <>
@@ -47,7 +59,7 @@ export default async function posicao({ params }) {
                         <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-zinc-600">Detalhes da posição</p>
                         <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
                             <div><h1 className="mono text-4xl font-bold text-blue-800">{posicao.posicao_codigo}</h1><p className="mt-2 text-sm text-zinc-500">{posicao.corredor} · {posicao.prateleira}</p></div>
-                            <span className="rounded-full bg-amber-100 px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-amber-800">{posicao.status_seguranca}</span>
+                            <span className={`rounded-full bg-amber-100 px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] ${statusBg} ${text}`}>{posicao.status_seguranca}</span>
                         </div>
                     </header>
                     <div className="p-6">
