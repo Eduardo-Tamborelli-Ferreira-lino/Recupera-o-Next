@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+@theme {
+    --sans: var(--font-inter-sans);
+    --mono: var(--font-roboto-mono);
+}
